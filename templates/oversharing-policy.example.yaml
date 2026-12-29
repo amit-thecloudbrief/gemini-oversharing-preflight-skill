@@ -1,0 +1,56 @@
+# Pre-Gemini Oversharing Preflight Policy
+# Copy to oversharing-policy.yaml and customize for your tenant.
+
+version: 1
+org:
+  domain: "example.com"
+  all_staff_groups:
+    - "all-staff@example.com"
+    - "everyone@example.com"
+
+scan:
+  mode: "audit_logs_and_shared_drives"  # audit_logs_and_shared_drives | full_drive_scan
+  audit_lookback_days: 30
+  stale_file_days: 180
+  review_sheet_id: "REPLACE_WITH_GOOGLE_SHEET_ID"
+  review_tab: "Oversharing Review"
+
+safety:
+  dry_run: true                         # Set false only after reviewing first report
+  metadata_only: true                   # Never read or send file contents to any LLM
+  require_explicit_approval_to_remediate: true
+  owner_grace_period_days: 7
+
+# Known company-wide Shared Drives or folders intentionally readable by all staff
+exclusions:
+  exclude_shared_drives:
+    - "Company Handbook"
+    - "Public Brand Assets"
+  exclude_folder_ids: []
+  exclude_owners: []
+
+# Metadata keywords that elevate any domain-wide or public share to P0 Critical
+p0_keywords:
+  - "payroll"
+  - "salary"
+  - "compensation"
+  - "board"
+  - "m&a"
+  - "acquisition"
+  - "layoff"
+  - "termination"
+  - "credential"
+  - "password"
+  - "api-key"
+  - "secret"
+  - "nda"
+  - "tax"
+  - "audit"
+
+p0_drive_labels:
+  - "Confidential"
+  - "Restricted"
+
+notifications:
+  it_security_email: "security@example.com"
+  send_owner_emails: false              # Flip to true only after IT approves the batch

@@ -1,0 +1,2 @@
+detected_at_utc,priority,file_id,file_name,location_type,owner_email,exposure_type,permission_id,matched_rule,remediation_action,status,approved_by,notes
+2026-12-29T09:00:00Z,P0,1AbCdEfGhIjKlMnOpQr,2026_Executive_Compensation_Plan.xlsx,Shared Drive: Finance,finance-lead@example.com,domain_with_link,anyoneWithLink,keyword:compensation,remove_domain_link,PENDING_APPROVAL,,Synthetic example row
