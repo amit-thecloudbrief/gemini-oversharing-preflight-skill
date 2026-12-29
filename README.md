@@ -1,6 +1,6 @@
 # Pre-Gemini Data Exposure & Oversharing Preflight (Open-Source Agent Skill)
 
-**Audit and remediate internal Google Drive oversharing before rolling out Gemini in Google Workspace.** This open-source Agent Skill uses **Google Workspace MCP**, the **Google Admin SDK Reports API**, and the **Drive API (`gws` CLI)** to find "Anyone in the organization with the link" files, broad Shared Drives, and sensitive HR/Finance/Legal exposures, then guides staged owner review and permission lockdown.
+**Run a Gemini for Google Workspace readiness audit and fix internal Google Drive oversharing before expanding licenses.** This open-source Agent Skill uses **Google Workspace MCP**, the **Google Admin SDK Reports API** (`Drive log events`), and the **Drive API (`gws` CLI)** to find legacy access debt, "Anyone in the organization with the link" files, broad Shared Drives, and sensitive HR/Finance/Legal exposures, then guides staged owner review and permission lockdown.
 
 Works with **Antigravity**, **Gemini Enterprise**, **Claude Code**, **Codex**, and **Gemini CLI**.
 
@@ -55,6 +55,9 @@ Yes. Tier A uses standard Admin OAuth (`admin.reports.audit.readonly` plus `useD
 
 ### Will removing a domain-wide link break access for people actively collaborating on a file?
 No, when using surgical remediation (`remove_domain_link`). The skill deletes only the broad `type: domain` or `type: anyone` permission ID while leaving named user and group permissions untouched, and only after explicit IT or owner approval.
+
+### What Admin Console settings should we tighten alongside this audit?
+Change the default Drive link-sharing setting from "Anyone in the organization with the link" to **Restricted**, scope Gemini access by Organizational Unit (OU) while auditing sensitive departments, and review **Drive log events** in the Security Investigation Tool regularly.
 
 ---
 
